@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simple Survey Form</title>
+  <style>
+    /* Base & Layout */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f0f2f5;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+    .container {
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      max-width: 600px;
+      width: 100%;
+      padding: 20px;
+    }
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #2c3e50;
+    }
+    p {
+      text-align: center;
+      color: #555;
+      margin-bottom: 20px;
+    }
+
+    /* Form Elements */
+    form { display: flex; flex-direction: column; }
+    label { margin-bottom: 5px; font-weight: bold; }
+    input[type="text"],
+    input[type="email"],
+    input[type="number"],
+    select,
+    textarea {
+      margin-bottom: 15px;
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      font-size: 1rem;
+      width: 100%;
+    }
+    fieldset {
+      margin-bottom: 15px;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    legend {
+      font-weight: bold;
+      padding: 0 5px;
+    }
+    input[type="radio"],
+    input[type="checkbox"] { margin-right: 5px; }
+
+    /* Button */
+    button {
+      padding: 10px;
+      background-color: #007BFF;
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+    button:hover { background-color: #0056b3; }
+
+    /* Thank You Screen */
+    #thankyou-container { display: none; }
+    #thankyou-container h1 { margin-bottom: 10px; }
+    #thankyou-container a {
+      display: inline-block;
+      margin-top: 20px;
+      color: #007BFF;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    #thankyou-container a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Form Section -->
+  <div class="container" id="form-container">
+    <h1>Survey Form</h1>
+    <form id="survey-form">
+      <label for="name">Name:</label>
+      <input type="text" id="name" name="name" required />
+
+      <label for="email">Email:</label>
+      <input type="email" id="email" name="email" required />
+
+      <label for="age">Age:</label>
+      <input type="number" id="age" name="age" min="1" max="120" />
+
+      <fieldset>
+        <legend>Gender:</legend>
+        <label><input type="radio" name="gender" value="male" /> Male</label>
+        <label><input type="radio" name="gender" value="female" /> Female</label>
+        <label><input type="radio" name="gender" value="other" /> Other</label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Favorite Investment Options:</legend>
+        <label><input type="checkbox" name="options" value="stocks" /> Stocks</label>
+        <label><input type="checkbox" name="options" value="bonds" /> Bonds</label>
+        <label><input type="checkbox" name="options" value="real_estate" /> Real Estate</label>
+        <label><input type="checkbox" name="options" value="crypto" /> Cryptocurrency</label>
+      </fieldset>
+
+      <label for="comfort">Comfort in Investing:</label>
+      <select id="comfort" name="comfort" required>
+        <option value="" disabled selected>Select an option</option>
+        <option value="not_comfortable">Not comfortable</option>
+        <option value="somewhat_comfortable">Somewhat comfortable</option>
+        <option value="very_comfortable">Very comfortable</option>
+      </select>
+
+      <label for="suggestions">Any suggestions?</label>
+      <textarea id="suggestions" name="suggestions" rows="4" placeholder="Share your thoughts..."></textarea>
+
+      <button type="submit">Submit</button>
+    </form>
+  </div>
+
+  <!-- Thank You Section -->
+  <div class="container" id="thankyou-container">
+    <h1>Thank You!</h1>
+    <p>Your response has been recorded. We appreciate your feedback.</p>
+    <a href="#" id="back-button">Back to Form</a>
+  </div>
+
+  <script>
+    const formContainer = document.getElementById('form-container');
+    const thankyouContainer = document.getElementById('thankyou-container');
+    const form = document.getElementById('survey-form');
+    const backButton = document.getElementById('back-button');
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      // You can process the form data here if needed:
+      // const data = new FormData(form);
+      // console.log(Object.fromEntries(data.entries()));
+
+      // Hide form, show thank-you
+      formContainer.style.display = 'none';
+      thankyouContainer.style.display = 'block';
+    });
+
+    backButton.addEventListener('click', function(e) {
+      e.preventDefault();
+      // Reset form and switch views
+      form.reset();
+      thankyouContainer.style.display = 'none';
+      formContainer.style.display = 'block';
+    });
+  </script>
+</body>
+</html>
